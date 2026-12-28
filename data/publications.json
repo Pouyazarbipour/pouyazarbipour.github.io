@@ -77,6 +77,30 @@
   "first": false
  },
  {
+  "type": "conference",
+  "year": "2026",
+  "title": "Non-stationary extreme value modeling and time-of-emergence of climate-driven harmful algal blooms in semi-enclosed gulfs",
+  "venue": "AGU Annual Meeting (AGU26), San Francisco, CA, United States",
+  "authors": "Nazari, Zarbipour, Nikoo & Karimi",
+  "doi": null,
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=V5aIzssAAAAJ&citation_for_view=V5aIzssAAAAJ:8k81kl-MbHgC",
+  "status": "published",
+  "cats": "reliability coastal",
+  "first": false
+ },
+ {
+  "type": "journal",
+  "year": "2026",
+  "title": "Discovering the causal structure governing wave overtopping discharge using a combined approach of machine learning and physical constraints: Analysis of CLASH database data",
+  "venue": "Modares Civil Engineering Journal, e29585",
+  "authors": "Jamali-Rovesht, Zarbipour & Akbari",
+  "doi": null,
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=V5aIzssAAAAJ&citation_for_view=V5aIzssAAAAJ:hqOjcs7Dif8C",
+  "status": "published",
+  "cats": "ml causal coastal",
+  "first": false
+ },
+ {
   "type": "journal",
   "year": "2025",
   "title": "Reliability Analysis of Berm Breakwaters based on the environmental data on the Northern coasts of Oman sea",
@@ -85,6 +109,30 @@
   "doi": "https://doi.org/10.22034/ijcoe.2026.513763.1154",
   "status": "published",
   "cats": "reliability coastal",
+  "first": true
+ },
+ {
+  "type": "report",
+  "year": "2025",
+  "title": "The Quantum Machine Learning Wave Overtopping Prediction Tool: User & Technical Manual (Version 1.0.0)",
+  "venue": "Tarbiat Modares University",
+  "authors": "Zarbipour",
+  "doi": "https://doi.org/10.13140/rg.2.2.27222.51528",
+  "url": "https://www.researchgate.net/doi/10.13140/RG.2.2.27222.51528",
+  "status": "published",
+  "cats": "ml coastal",
+  "first": true
+ },
+ {
+  "type": "report",
+  "year": "2025",
+  "title": "The XG Boost Berm Breakwater Recession Prediction Tool: User & Technical Manual",
+  "venue": "ResearchGate",
+  "authors": "Zarbipour",
+  "doi": "https://doi.org/10.13140/RG.2.2.18401.26725",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=V5aIzssAAAAJ&citation_for_view=V5aIzssAAAAJ:Se3iqnhoufwC",
+  "status": "published",
+  "cats": "ml coastal",
   "first": true
  },
  {
@@ -107,7 +155,18 @@
   "doi": null,
   "url": "https://en.civilica.com/doc/1994723",
   "status": "published",
-  "cats": "",
+  "cats": "coastal",
+  "first": true
+ },
+ {
+  "type": "thesis",
+  "year": "2024",
+  "title": "Probabilistic evaluation of effluent discharge performance in desalinations",
+  "venue": "M.Sc. thesis, Tarbiat Modares University",
+  "authors": "Zarbipour",
+  "doi": "https://doi.org/10.13140/RG.2.2.15378.02244",
+  "status": "published",
+  "cats": "reliability coastal",
   "first": true
  }
 ]

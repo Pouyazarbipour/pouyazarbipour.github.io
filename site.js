@@ -21,9 +21,9 @@
       if (p.status === 'review') b.push('<span class="pub-badge review">Under review</span>');
       if (p.status === 'prep') b.push('<span class="pub-badge prep">In preparation</span>');
       const url = p.doi || p.url;
-      const act = url ? `<a href="${esc(url)}" rel="noopener" target="_blank">${p.type === 'conference' ? 'Link' : 'DOI'} ↗</a>` : '';
+      const act = url ? `<a href="${esc(url)}" rel="noopener" target="_blank">${p.doi ? 'DOI' : /scholar\.google\./.test(url) ? 'Scholar' : 'Link'} ↗</a>` : '';
       const cat = filt ? ` data-categories="${esc(p.cats)}"` : '';
-      return `<article class="pub-item"${cat}><div class="pub-year">${esc(p.year)}</div><div><h3>${esc(p.title)}</h3><div class="pub-meta"><span class="pub-venue">${esc(p.venue)}</span> · ${b.length ? `<span class="pub-badges">${b.join('')}</span> ` : ''}<span class="pub-authors">${esc(p.authors)}</span></div></div><div class="pub-action">${act}</div></article>`;
+      return `<article class="pub-item"${cat}><div class="pub-year">${esc(p.year)}</div><div><h3>${esc(p.title)}</h3><div class="pub-meta">${p.venue ? `<span class="pub-venue">${esc(p.venue)}</span> · ` : ''}${b.length ? `<span class="pub-badges">${b.join('')}</span> ` : ''}<span class="pub-authors">${esc(p.authors)}</span></div></div><div class="pub-action">${act}</div></article>`;
     };
     const bindFilters = () => {
       const buttons = [...document.querySelectorAll('.filter-btn')];
@@ -37,10 +37,20 @@
     const setText = (id, v) => { const n = document.getElementById(id); if (n && v != null) n.textContent = v; };
     const loadJSON = u => fetch(u + '?v=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
     loadJSON('data/publications.json').then(list => {
-      const journals = list.filter(p => p.type !== 'conference'), confs = list.filter(p => p.type === 'conference');
+      const journals = list.filter(p => p.type === 'journal'), confs = list.filter(p => p.type === 'conference');
+      const others = list.filter(p => p.type !== 'journal' && p.type !== 'conference');
       const put = (id, items, filt) => { const n = document.getElementById(id); if (n && items.length) n.innerHTML = items.map(p => pubHTML(p, filt)).join(''); };
       put('journal-list', journals, true);
-      put('conf-list', confs, false);
+      put('conf-list', confs, true);
+      put('other-list', others, true);
+      const otherGroup = document.getElementById('other-group');
+      if (otherGroup) otherGroup.hidden = !others.length;
+      const homeConfs = document.getElementById('home-conferences');
+      if (homeConfs && confs.length) homeConfs.innerHTML = confs.slice(0, 3).map(p => {
+        const url = p.doi || p.url;
+        const link = url ? ` · <a href="${esc(url)}" rel="noopener" target="_blank" style="color:#9adbe1">details</a>` : '';
+        return `<div class="impact-pill"><strong>${esc(p.venue)} · ${esc(p.year)}</strong><span>${esc(p.title)}${link}</span></div>`;
+      }).join('');
       put('recent-contributions', journals.slice(0, 5), false);
       setText('journal-count', journals.length);
     }).catch(() => {}).finally(bindFilters);
